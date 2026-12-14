@@ -4,108 +4,138 @@
 
 ## 1. Project Overview
 
-The Intelligent PV Energy Management System is designed to improve solar energy utilisation through automated solar tracking, efficient power conversion, IoT-based monitoring, battery management and adaptive load control.
+This project explores an integrated solar photovoltaic (PV) energy management system combining solar tracking, DC-DC voltage conversion, IoT-based monitoring, battery monitoring and automatic load management.
 
-The system integrates embedded controllers, sensors and power electronics to create an intelligent solar energy management solution.
+The project brings together concepts from renewable energy, power electronics, embedded systems and the Internet of Things (IoT).
 
 ## 2. Problem Statement
 
-Conventional fixed solar panels cannot continuously maintain an optimal orientation towards the sun, which can reduce the amount of solar energy captured.
+Fixed solar panels maintain one orientation even as the sun's position changes. This project explores dual-axis tracking as a way to adjust panel orientation in response to changing light conditions.
 
-Additionally, monitoring energy generation, managing battery conditions and controlling connected loads require efficient and integrated solutions.
+It also addresses the broader challenge of monitoring generated electrical power, observing battery conditions and managing connected loads.
 
-This project addresses these challenges through automatic dual-axis solar tracking, real-time monitoring, battery management and automatic load shedding.
+## 3. System Architecture and Working Principle
 
-## 3. System Working Principle
+The project is organised into five subsystems:
 
-The system consists of five major subsystems:
+### 3.1 Dual-Axis Solar Tracking
+- Four light-dependent resistor (LDR) sensors are used to detect differences in light intensity.
+- An Arduino Uno is described as the controller for processing sensor readings.
+- Two servo motors are used to adjust the panel's horizontal and vertical orientation.
 
-**1. Dual-Axis Solar Tracking**
-- Four LDR sensors detect variations in sunlight intensity.
-- Arduino Uno processes sensor readings.
-- Two servo motors adjust the panel's horizontal and vertical orientation.
+### 3.2 DC-DC Boost Converter
+- An XL6009 boost converter is used to step up DC voltage.
+- LM7812 and LM7806 voltage regulators are listed in the project design for regulated voltage outputs.
 
-**2. DC-DC Boost Converter**
-- XL6009 boost converter increases the generated DC voltage.
-- LM7812 and LM7806 voltage regulators provide dedicated voltage outputs.
+### 3.3 IoT-Based Monitoring
+- An ESP32 is used for wireless connectivity.
+- Voltage and current sensing are used to observe electrical parameters.
+- ThingSpeak is identified as the cloud platform for remote monitoring.
 
-**3. IoT-Based Monitoring**
-- ESP32 enables wireless data communication.
-- Voltage and current sensors measure electrical parameters.
-- ThingSpeak cloud platform enables remote monitoring of voltage, current and power.
+### 3.4 Battery Monitoring
+- An INA219 sensor is listed for voltage and current monitoring.
+- A DS18B20 sensor is listed for temperature measurement.
+- Battery monitoring is intended to help observe operating conditions.
 
-**4. Battery Management System**
-- INA219 monitors battery voltage and current.
-- DS18B20 measures battery temperature.
-- Monitoring and protection mechanisms help improve battery reliability.
+### 3.5 Automatic Load Management
+- Relay-based switching is used in the load-management concept.
+- The subsystem is intended to manage connected loads according to system conditions.
 
-**5. Automatic Load Management**
-- Load shedding and relay-based control help manage connected electrical loads according to system requirements.
+> These descriptions summarise the project materials. Please verify each component, connection and implemented function against the actual hardware before using this repository as a build guide.
 
-## 4. Technologies and Components Used
+## 4. Technologies and Components
 
-### Hardware
+### Hardware listed in the project materials
 - Arduino Uno
-- ESP32 Microcontroller
-- LDR Sensors
-- Servo Motors (MG996)
-- XL6009 DC-DC Boost Converter
-- LM7812 and LM7806 Voltage Regulators
-- INA219 Current and Voltage Sensor
-- DS18B20 Temperature Sensor
-- Relays and Battery System
-- Solar PV Panel
+- ESP32
+- LDR sensors
+- MG996 servo motors
+- XL6009 DC-DC boost converter
+- LM7812 and LM7806 voltage regulators
+- INA219 voltage/current sensor
+- DS18B20 temperature sensor
+- Relays
+- Solar PV panel and battery system
 
-### Software and Platforms
+### Software and platforms listed
 - Arduino IDE
-- ThingSpeak IoT Cloud Platform
+- ThingSpeak
 - Embedded C/C++
 
-## 5. Key Features
+Only treat a component or platform as part of the completed implementation if it was actually used and tested.
 
-- Automatic dual-axis solar tracking.
-- Improved solar energy capture through continuous panel positioning.
-- DC voltage boosting and regulated power outputs.
-- Real-time IoT-based electrical parameter monitoring.
-- Battery voltage, current and temperature monitoring.
-- Automatic load management and load shedding.
-- Integration of renewable energy, embedded systems and IoT technologies.
+## 5. Key Project Areas
 
-## 6. Project Results
+- Dual-axis solar tracking
+- DC-DC voltage conversion and regulation
+- IoT-based electrical parameter monitoring
+- Battery voltage, current and temperature monitoring
+- Relay-based load management
+- Integration of renewable energy, power electronics and embedded systems
 
-The experimental evaluation reported approximately 34.3% average power gain compared with a fixed-panel baseline.
+## 6. Results and Testing
 
-The IoT monitoring implementation also demonstrated real-time data updates and cloud-based performance monitoring.
+The original project material mentions an approximate **34.3% average power gain** compared with a fixed-panel baseline. However, the underlying measurements, test conditions and calculation method have not yet been verified.
 
-## 7. My Contribution
+For that reason, this figure is recorded as an **unverified figure from the original project material**, not as a confirmed performance result.
 
-**[Add your actual individual responsibilities here.]**
+Before presenting it as a measured outcome, add:
+- The fixed-panel and tracking-panel test conditions.
+- The measurement instrument and procedure.
+- Voltage and current readings (or calculated power) for both configurations.
+- The duration and number of test runs.
+- The calculation used to obtain the percentage difference.
 
-Describe the subsystems you worked on, hardware integration, programming, testing and troubleshooting.
+The project material also describes IoT monitoring and cloud updates. Add screenshots or logs showing actual tests before presenting these as validated results.
+
+## 7. Individual Contribution
+
+This repository currently lists multiple project contributors, but each person's individual responsibilities have not yet been documented.
+
+**Add your own contribution here before using this repository in a resume or interview.** Be specific about the tasks you personally completed, such as:
+- Hardware assembly and wiring.
+- Sensor or controller interfacing.
+- Circuit design or testing.
+- Embedded programming.
+- IoT setup or data monitoring.
+- Troubleshooting, integration or documentation.
+
+Do not list tasks that you did not personally perform.
 
 ## 8. Repository Contents
 
-- `01_Solar_Tracking/` – Solar tracking diagrams, photographs and related files.
-- `02_Boost_Converter/` – Boost converter diagrams and photographs.
-- `03_IoT_Monitoring/` – IoT monitoring diagrams and photographs.
-- `04_Battery_Management_System/` – Battery monitoring documentation.
-- `05_Automatic_Load_Shedding/` – Load management documentation.
-- `06_Project_Documentation/` – Project report, presentation and system diagrams.
+- `01_Solar_Tracking/` – Solar tracking project image/material.
+- `02_Boost_Converter/` – Boost converter project image/material.
+- `03_IoT_Monitoring/` – IoT monitoring project image/material.
+- `04_Battery_Management_System/` – Battery monitoring project image/material.
+- `05_Automatic_Load_Shedding/` – Automatic load-shedding project image/material.
+- `06_Project_Documentation/` – Project presentation, report and photographs.
 
-*Source code and additional technical files will be added as they are organised.*
+**Source code is not currently included in this repository.** The repository currently contains project documentation and visual material. Source code should be added only when the actual files are available and checked.
 
-## 9. Project Documentation
+## 9. Documentation
 
-Refer to the `06_Project_Documentation` folder for the detailed project report, presentation and system architecture diagrams.
+See `06_Project_Documentation/` for the available project presentation, report and photographs. Circuit diagrams, pin connections, a system block diagram and test records can be added as separate files when they are available and verified.
 
-## 10. Project Domain
+## 10. Project Domains
 
-Embedded Systems | Renewable Energy | Solar PV Technology | Power Electronics | IoT | Battery Management Systems | Automation
+Renewable Energy | Solar PV Technology | Power Electronics | Embedded Systems | IoT | Battery Monitoring | Automation
 
 ## 11. Contributors
 
-Likhith H S
-Krithik Reddy
-Likhitha J S
-Lakshmi S
-Khusi Mittal
+- Likhith H S
+- Krithik Reddy
+- Likhitha J S
+- Lakshmi S
+- Khusi Mittal
+
+---
+
+## Future Improvements
+
+- Add the original source code, if it can be recovered.
+- Add verified circuit diagrams, wiring details and a system block diagram.
+- Document the hardware test procedure and measured results.
+- Add photographs showing the assembled system and each subsystem.
+- Include a demonstration video, if available.
+- Document each contributor's actual responsibilities.
